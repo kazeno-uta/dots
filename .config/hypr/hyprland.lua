@@ -17,6 +17,18 @@
 hl.monitor({
 	output = "DP-3",
 	mode = "preferred",
+	position = "1920x0",
+	scale = 1,
+	transform = 0,
+	supports_hdr = 1,
+	supports_wide_color = 1,
+	bitdepth = 10,
+	-- cm = "hdr",
+})
+
+hl.monitor({
+	output = "DP-1",
+	mode = "preferred",
 	position = "auto",
 	scale = 1,
 	transform = 0,
@@ -63,10 +75,13 @@ hl.on("hyprland.start", function()
 	--
 	-- if possible on exec once
 	hl.exec_cmd(
-		"hyprsunset -t 2500 & swww img --transition-type wipe --transition-angle 30 --transition-step 90 ~/wallpaper/crosscode2.gif --transition-fps 60"
+		"hyprsunset -t 3000 || swww img --transition-type wipe --transition-angle 30 --transition-step 90 ~/wallpaper/crosscode2.gif --transition-fps 60"
 	)
 	hl.exec_cmd(
-		"~/.config/hypr/scripts/gameOn9.sh & ~/.config/hypr/scripts/geo.sh & ~/.config/hypr/scripts/changeConfig.sh"
+		"~/.config/hypr/scripts/geo.sh & ~/.config/hypr/scripts/changeConfig.sh"
+	)
+	hl.exec_cmd(
+		"~/.config/hypr/scripts/gameOn9.sh"
 	)
 end)
 
@@ -76,9 +91,10 @@ end)
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
-hl.env("XCURSOR_SIZE", "30")
-hl.env("HYPRCURSOR_SIZE", "30")
-hl.env("hyprcursor_theme", "catppuccin-mocha-lavender-cursors")
+hl.env("XCURSOR_SIZE", "24")
+hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("hyprcursor_theme", "crosscursors")
+hl.env("XCURSOR_THEME", "crosscursors-XCursor")
 
 hl.env("GCM_CREDENTIAL_STORE", "cache")
 hl.env("XDG_SESSION_TYPE", "wayland")
@@ -171,6 +187,10 @@ hl.config({
 
 	animations = {
 		enabled = true,
+	},
+
+	render = {
+		cm_enabled = true,
 	},
 })
 
@@ -392,7 +412,7 @@ hl.window_rule({
 local gamesOn9Rule = hl.window_rule({
 	name = "games-on-9",
 	match = {
-		class = "^(steam_app_\\d+)$|^(Minecraft\\*.*)$",
+		class = "^(steam_app_\\d+)$|^(Minecraft\\*.*)|^(gamescope\\*.*)$",
 	},
 
 	workspace = "9",

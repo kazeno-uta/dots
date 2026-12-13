@@ -27,6 +27,8 @@ if [[ "$MON_NAME" == "DP-3" ]]; then
 
 elif [[ "$MON_NAME" == "HDMI-A-1" ]]; then
   bus=5
+elif [[ "$MON_NAME" == "DP-1" ]]; then
+  bus=6
 fi
 
 #get current value
